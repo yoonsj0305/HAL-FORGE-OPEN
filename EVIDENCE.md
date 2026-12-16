@@ -32,7 +32,7 @@ These are controlled software scenarios. They do not establish general real-worl
 
 ## Learning from a real operator run
 
-A recorded Windows operator trial successfully installed the local software and started its local server, but the first browser navigation to the operator console failed. The development team reproduced the problem, repaired the navigation boundary without expanding execution permissions, and retained a regression test.
+A recorded Windows operator trial successfully installed the local software and started its local server, but the first browser navigation to the operator console failed. The development record documents reproduction of the problem, a repair to the navigation boundary without expanding execution permissions, and a retained regression test.
 
 This is a concrete example of the development loop:
 
