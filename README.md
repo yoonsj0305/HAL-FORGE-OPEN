@@ -1,56 +1,70 @@
 # HAL Forge
 
-**An AI-native operating system for coordinating people, knowledge, tools, and autonomous agents.**
+**An AI-native Company OS for turning ambitious objectives into verified outcomes.**
 
-HAL Forge is an independently developed project exploring how an individual or a small team can carry out complex work with an organized network of AI agents, without giving up human control over consequential decisions.
+HAL Forge is an independently developed prototype designed to help individuals and small teams coordinate AI agents, knowledge, tools, and work without surrendering human authority over consequential decisions.
 
-## Why HAL Forge?
+**Current status:** Functional release candidate (Company OS v1 RC1), validated in synthetic and integration environments. Real-workflow validation is the next milestone.
 
-A capable AI model is not an organization. Complex work also requires relevant information, clear objectives, task ownership, tool access, permissions, verification, and continuity across sessions.
+[Recorded prototype walkthrough](DEMO.md) · [Engineering evidence and test results](EVIDENCE.md)
 
-HAL Forge aims to provide that operating environment independently of any single AI model.
+## The problem
 
-## Core design
+A capable AI model is not an organization. Even as models improve, humans still spend time assembling context, assigning work, supervising execution, recovering interrupted tasks, and checking whether the result is correct.
 
+HAL Forge aims to reduce that operational burden by providing an organized work environment that can integrate different model providers.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Human objective] --> B[Mission]
+    S[Shared company state and knowledge] --> B
+    B --> C[Tasks and accountable actors]
+    C --> D{Permissions and required capability}
+    D -->|Allowed| E[Scoped execution]
+    D -->|Blocked or unclear| H[Human review or hold]
+    E --> F[Independent verification]
+    F -->|Verified| G[Evidence and state update]
+    F -->|Not established| H
+    G --> S
 ```
-Company State & Knowledge
-          |
-          v
-       Mission
-          |
-          v
- Execution & Coordination
-          |
-          v
- Independent Verification
-          |
-          v
- Evidence & State Updates
-```
 
-- **Shared company state:** structured knowledge about work, resources, relationships, and outcomes.
-- **Mission management:** translate objectives into accountable work with explicit task ownership and dependencies.
-- **Agent coordination:** connect specialized agents to the information and tools relevant to their roles.
-- **Governance:** constrain actions through scoped permissions, with human authorization for consequential decisions.
-- **Verification:** distinguish proposed results from verified outcomes and preserve the evidence behind decisions.
-- **Continuity:** retain work state across sessions so that work can resume without reconstructing its context from scratch.
+- **Company state:** connect structured knowledge, resources, relationships, tasks, and outcomes.
+- **Missions:** transform objectives into accountable work with explicit scope and dependencies.
+- **Coordination:** connect specialized agents and tools to the relevant tasks and information.
+- **Governance:** separate capability from authorization; retain human control over consequential decisions.
+- **Verification:** distinguish claims from verified outcomes and preserve the evidence.
+- **Continuity:** preserve state for checkpoint, restart, and resume; hold when a required capability is unavailable.
 
-## Development status
+## What has been built and tested?
 
-HAL Forge is an actively developed software prototype. Its development has included mission and task management, ontology-oriented knowledge representation, permission controls, verification and evidence records, and a local operator interface.
+| Result | Recorded evidence |
+| --- | --- |
+| Main test suite | 2,213 passed, 13 skipped, 0 failed |
+| Database / queue integration gate | 14 passed, 0 skipped, 0 failed |
+| Recorded shadow demo | 1,000 completed synthetic outcomes in 1,000 loops |
+| Local operator experience | Local software installation and server startup; a navigation defect was reproduced, repaired, and covered by regression testing |
 
-The next goal is practical validation: applying the system to a real workflow, measuring verified outcomes and the amount of human intervention required, and improving reliability and usability based on those results.
+The CI results are from the December 9, 2026 development baseline. The shadow demo is a separate archived controlled experiment, not a customer deployment. The counts must not be summed as independent results. Full details and qualifications are in [EVIDENCE.md](EVIDENCE.md) and [DEMO.md](DEMO.md).
 
-Full autonomous operation and production-scale commercial performance have not yet been established.
+## Next milestone
 
-## Public repository
+Validate the prototype on a bounded real workflow, measure time and human attention per verified outcome, fully account for execution cost, and improve the user experience on the basis of operator evidence. Unverified outcomes and unsupported measurements must remain explicitly unresolved.
 
-This repository is the public project overview. The development source code is maintained separately and is not included here. This repository does not currently provide an installable public release.
+HAL Forge does not yet claim production readiness, unrestricted autonomy, or proven commercial performance.
 
 ## 한국어 소개
 
-HAL Forge는 기업의 목표, 데이터, 지식, 도구, 업무와 AI 에이전트를 하나의 운영 환경에 연결하기 위한 AI-native 기업 운영체제 프로젝트입니다.
+HAL Forge는 개인이나 소규모 팀도 복잡한 일을 수행할 수 있도록, 기업의 목표·정보·도구·업무·AI 에이전트를 하나로 연결하는 AI-native 기업 운영체제 프로젝트입니다.
 
-핵심은 단순한 업무 자동화가 아니라 목표의 임무화, 역할과 권한에 따른 에이전트 협업, 작업 결과의 독립 검증, 작업 상태의 지속적인 관리입니다. 위험성이 높은 의사결정은 인간의 통제 아래 유지하면서 반복적인 업무의 위임 범위를 넓히는 것을 목표로 합니다.
+핵심은 단순히 많은 에이전트를 동시에 실행하는 것이 아닙니다. 목표를 임무와 작업으로 나누고, 필요한 능력과 권한을 가진 실행 주체를 연결하며, 결과를 독립적으로 검증하고 작업 상태를 이어가는 것입니다. 위험성이 높은 판단과 권한은 인간의 통제 아래 유지합니다.
 
-현재 개발 중인 프로토타입이며, 다음 단계는 실제 업무에서 검증된 결과, 인간 개입 시간, 신뢰성과 운영 비용을 측정하는 것입니다.
+현재 기능적 릴리스 후보(RC1)를 개발했으며, 합성·통합 시험에서 기능을 검증하고 있습니다. 다음 단계는 실제 업무에서 검증된 결과, 인간 개입 시간, 운영 비용을 측정하는 것입니다.
+
+- [실제 기록 기반 데모 흐름](DEMO.md)
+- [개발 및 검증 결과](EVIDENCE.md)
+
+## Repository scope
+
+This is the public project overview and sanitized engineering evidence. The full development source is maintained separately and is not included here. There is no publicly downloadable installable release or live demo in this repository at present.
